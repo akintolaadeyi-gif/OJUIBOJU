@@ -65,7 +65,7 @@ export default function MovieModal({ movie, onClose }) {
 
   useEffect(() => {
     setLoading(true);
-    fetch("https://ojuiboju-production.up.railway.app/api/youtube-search?q=" + encodeURIComponent(movie.title))
+    fetch("/api/youtube-search?q=" + encodeURIComponent(movie.title))
       .then(r => r.json())
       .then(data => {
         setVideos(data.videos || []);
