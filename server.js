@@ -11,12 +11,27 @@ const app = express();
 const PORT = process.env.PORT || 3001;
 
 app.use(helmet({ contentSecurityPolicy: false }));
-app.use(cors({ origin: true, methods: ["GET", "POST"], allowedHeaders: ["Content-Type"] }));
+
+const allowedOrigins = process.env.ALLOWED_ORIGIN
+  ? process.env.ALLOWED_ORIGIN.split(",").map(o => o.trim())
+  : ["http://localhost:5173", "https://ojuiboju.vercel.app"];
+
+app.use(cors({
+  origin: (origin, callback) => {
+    if (!origin || allowedOrigins.includes(origin)) {
+      callback(null, true);
+    } else {
+      callback(new Error("Not allowed by CORS"));
+    }
+  },
+  methods: ["GET", "POST"],
+  allowedHeaders: ["Content-Type"],
+}));
+
 app.use(express.json({ limit: "10kb" }));
 
 const limiter = rateLimit({ windowMs: 15*60*1000, max: 100, standardHeaders: true, legacyHeaders: false });
 app.use(limiter);
-
 const aiLimiter = rateLimit({ windowMs: 15*60*1000, max: 20 });
 
 function sanitize(str) {
@@ -48,7 +63,6 @@ app.get("/api/youtube-search", async (req, res) => {
     const yearOnlyMatch = q.match(/^(19[89]\d|20[012]\d)$/);
     const targetYear = yearOnlyMatch ? parseInt(yearOnlyMatch[0]) : null;
     const hasYoruba = q.toLowerCase().includes("yoruba");
-
     let searchQ;
     if (targetYear) {
       searchQ = `Yoruba movie ${targetYear} full movie`;
@@ -57,15 +71,12 @@ app.get("/api/youtube-search", async (req, res) => {
     } else {
       searchQ = q + " Yoruba full movie";
     }
-
     const response = await fetch("https://www.youtube.com/results?search_query=" + encodeURIComponent(searchQ));
     const html = await response.text();
-
     const matches = [...html.matchAll(/"videoId":"([a-zA-Z0-9_-]{11})"/g)];
     const ids = [...new Set(matches.map(m => m[1]))].slice(0, 30);
     const titleMatches = [...html.matchAll(/"title":{"runs":\[{"text":"([^"]+)"/g)];
     const titles = titleMatches.map(m => m[1]).slice(0, 30);
-
     const videos = ids.map((id, i) => {
       const title = titles[i] || q;
       const yearInTitle = title.match(/\b(19[89]\d|20[012]\d)\b/);
@@ -76,7 +87,6 @@ app.get("/api/youtube-search", async (req, res) => {
       }
       return { id, title, thumbnail: `https://img.youtube.com/vi/${id}/mqdefault.jpg`, year };
     });
-
     let filteredVideos = videos;
     if (targetYear) {
       const strictMatch = videos.filter(v => v.year === targetYear);
@@ -87,7 +97,6 @@ app.get("/api/youtube-search", async (req, res) => {
         filteredVideos = relaxed.length > 0 ? relaxed : videos;
       }
     }
-
     res.json({ videos: filteredVideos });
   } catch (err) {
     res.status(500).json({ error: "Search failed." });
