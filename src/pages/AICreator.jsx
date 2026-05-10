@@ -63,7 +63,7 @@ export default function AICreator() {
     if (!prompt.trim() || loading) return;
     setLoading(true); setResult(""); setError("");
     try {
-      const response = await fetch("http://localhost:3001/api/generate", {
+      const response = await fetch("https://ojuiboju-production.up.railway.app/api/generate", {
         method: "POST", headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ prompt: activeMode.prompt(prompt) }),
       });

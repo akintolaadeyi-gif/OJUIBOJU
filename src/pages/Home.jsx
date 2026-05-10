@@ -46,7 +46,7 @@ export default function Home() {
   }, [selectedMovie]);
 
   useEffect(() => {
-    fetch("http://localhost:3001/api/youtube-search?q=latest+Yoruba+movie+2026")
+    fetch("https://ojuiboju-production.up.railway.app/api/youtube-search?q=latest+Yoruba+movie+2026")
       .then(r => r.json())
       .then(data => {
         setTrending((data.videos || []).map(v => ({
@@ -61,7 +61,7 @@ export default function Home() {
 
   function searchYoutube(q) {
     setLiveLoading(true); setSearched(true);
-    fetch("http://localhost:3001/api/youtube-search?q=" + encodeURIComponent(q))
+    fetch("https://ojuiboju-production.up.railway.app/api/youtube-search?q=" + encodeURIComponent(q))
       .then(r => r.json())
       .then(data => {
         setLiveResults((data.videos || []).map(v => ({
