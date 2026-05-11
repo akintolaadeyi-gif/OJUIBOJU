@@ -137,6 +137,7 @@ export default function MovieModal({ movie, onClose }) {
     if (saved > 10) { setResumeSeconds(saved); setShowResumePrompt(true); }
     else { setResumeSeconds(0); setShowResumePrompt(false); }
     setActiveVideo(v);
+    setIsPaused(false);
     setIframeKey(k => k + 1);
   }
   function buildEmbedUrl(videoId, startSeconds = 0) {
@@ -176,10 +177,10 @@ export default function MovieModal({ movie, onClose }) {
                 allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowFullScreen />
 
               <button onClick={(e)=>{e.stopPropagation();onClose();}} style={{position:"absolute",top:"10px",right:"10px",background:"rgba(0,0,0,0.7)",color:"white",border:"none",borderRadius:"50%",width:"40px",height:"40px",fontSize:"18px",cursor:"pointer",display:"flex",alignItems:"center",justifyContent:"center",zIndex:30,backdropFilter:"blur(4px)"}}>✕</button>
+<button onClick={(e)=>{e.stopPropagation();onClose();}} style={{position:"absolute",top:"10px",right:"10px",background:"rgba(0,0,0,0.75)",color:"white",border:"none",borderRadius:"50%",width:"44px",height:"44px",fontSize:"20px",cursor:"pointer",display:"flex",alignItems:"center",justifyContent:"center",zIndex:50,backdropFilter:"blur(4px)"}}>✕</button>
 {!showResumePrompt && (
                 <div style={{position:"absolute",inset:0,opacity:showControls?1:0,transition:"opacity 0.3s",pointerEvents:showControls?"auto":"none"}} onClick={showControlsTemporarily}>
-                  <div style={{position:"absolute",top:0,left:0,right:0,padding:"12px 16px",background:"linear-gradient(to bottom,rgba(0,0,0,0.75),transparent)",display:"flex",justifyContent:"space-between",alignItems:"center"}}>
-                    <button onClick={e=>{e.stopPropagation();onClose();}} style={{...btn,width:"40px",height:"40px",fontSize:"16px"}}>✕</button>
+                  <div style={{position:"absolute",top:0,left:0,right:0,padding:"12px 16px",background:"linear-gradient(to bottom,rgba(0,0,0,0.75),transparent)",display:"flex",justifyContent:"flex-end",alignItems:"center"}}>
                     <button onClick={e=>{e.stopPropagation();toggleWatchlist();}} style={{...btn,width:"40px",height:"40px",fontSize:"18px",color:inWatchlist?"#f5a623":"white"}}>{inWatchlist?"★":"☆"}</button>
                   </div>
                   <div style={{position:"absolute",inset:0,display:"flex",alignItems:"center",justifyContent:"center",gap:"28px"}}>
