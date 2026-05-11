@@ -8,6 +8,7 @@ import { config } from "dotenv";
 config();
 
 const app = express();
+app.set("trust proxy", 1);
 const PORT = process.env.PORT || 3001;
 
 app.use(helmet({ contentSecurityPolicy: false }));
@@ -30,7 +31,7 @@ app.post("/api/generate", aiLimiter, async (req, res) => {
   if (!prompt) return res.status(400).json({ error: "Invalid prompt." });
   try {
     const message = await client.messages.create({
-      model: "claude-sonnet-4-20250514",
+      model: "claude-opus-4-5",
       max_tokens: 1000,
       messages: [{ role: "user", content: prompt }],
     });
