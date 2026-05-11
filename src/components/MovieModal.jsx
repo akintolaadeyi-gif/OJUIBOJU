@@ -56,7 +56,7 @@ export default function MovieModal({ movie, onClose }) {
   }, []);
   useEffect(() => {
     setLoading(true);
-    fetch((import.meta.env.VITE_API_URL || "https://ojuiboju-production.up.railway.app") + "/api/youtube-search?q=" + encodeURIComponent(movie.title))
+    fetch("https://ojuiboju-production.up.railway.app" + "/api/youtube-search?q=" + encodeURIComponent(movie.title))
       .then(r => r.json())
       .then(data => {
         setVideos(data.videos || []);

@@ -44,7 +44,7 @@ function MovieRow({ title, emoji, query, onMovieClick }) {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    fetch((import.meta.env.VITE_API_URL || "https://ojuiboju-production.up.railway.app") + "/api/youtube-search?q=" + encodeURIComponent(query))
+    fetch("https://ojuiboju-production.up.railway.app" + "/api/youtube-search?q=" + encodeURIComponent(query))
       .then(r => r.json())
       .then(data => {
         setMovies((data.videos || []).map(v => ({
@@ -99,7 +99,7 @@ export default function Home() {
   }, [selectedMovie]);
 
   useEffect(() => {
-    fetch((import.meta.env.VITE_API_URL || "https://ojuiboju-production.up.railway.app") + "/api/youtube-search?q=latest+Yoruba+movie+2026")
+    fetch("https://ojuiboju-production.up.railway.app" + "/api/youtube-search?q=latest+Yoruba+movie+2026")
       .then(r => r.json())
       .then(data => {
         setTrending((data.videos || []).map(v => ({
@@ -114,7 +114,7 @@ export default function Home() {
 
   function searchYoutube(q) {
     setLiveLoading(true); setSearched(true);
-    fetch((import.meta.env.VITE_API_URL || "https://ojuiboju-production.up.railway.app") + "/api/youtube-search?q=" + encodeURIComponent(q))
+    fetch("https://ojuiboju-production.up.railway.app" + "/api/youtube-search?q=" + encodeURIComponent(q))
       .then(r => r.json())
       .then(data => {
         setLiveResults((data.videos || []).map(v => ({
