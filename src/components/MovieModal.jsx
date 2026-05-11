@@ -175,7 +175,8 @@ export default function MovieModal({ movie, onClose }) {
                 title={activeVideo.title} style={{position:"absolute",top:0,left:0,width:"100%",height:"100%",border:"none"}}
                 allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowFullScreen />
 
-              {!showResumePrompt && (
+              <button onClick={(e)=>{e.stopPropagation();onClose();}} style={{position:"absolute",top:"10px",right:"10px",background:"rgba(0,0,0,0.7)",color:"white",border:"none",borderRadius:"50%",width:"40px",height:"40px",fontSize:"18px",cursor:"pointer",display:"flex",alignItems:"center",justifyContent:"center",zIndex:30,backdropFilter:"blur(4px)"}}>✕</button>
+{!showResumePrompt && (
                 <div style={{position:"absolute",inset:0,opacity:showControls?1:0,transition:"opacity 0.3s",pointerEvents:showControls?"auto":"none"}} onClick={showControlsTemporarily}>
                   <div style={{position:"absolute",top:0,left:0,right:0,padding:"12px 16px",background:"linear-gradient(to bottom,rgba(0,0,0,0.75),transparent)",display:"flex",justifyContent:"space-between",alignItems:"center"}}>
                     <button onClick={e=>{e.stopPropagation();onClose();}} style={{...btn,width:"40px",height:"40px",fontSize:"16px"}}>✕</button>
