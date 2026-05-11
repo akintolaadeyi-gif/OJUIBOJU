@@ -18,7 +18,7 @@ export default function Watchlist() {
   }
 
   return (
-    <main className="min-h-screen px-4 md:px-8 py-10">
+    <main className="min-h-screen px-6 md:px-12 py-10" style={{maxWidth:"1400px",margin:"0 auto"}}>
       {selectedMovie && <MovieModal movie={selectedMovie} onClose={() => setSelectedMovie(null)} />}
       <div className="max-w-6xl mx-auto">
         <div className="mb-10">
