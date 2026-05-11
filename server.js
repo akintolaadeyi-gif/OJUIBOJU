@@ -31,7 +31,7 @@ app.post("/api/generate", aiLimiter, async (req, res) => {
   if (!prompt) return res.status(400).json({ error: "Invalid prompt." });
   try {
     const message = await client.messages.create({
-      model: "claude-haiku-4-5-20251001",
+      model: "claude-haiku-4-5",
       max_tokens: 1000,
       messages: [{ role: "user", content: prompt }],
     });

@@ -141,7 +141,7 @@ export default function MovieModal({ movie, onClose }) {
   }
   function buildEmbedUrl(videoId, startSeconds = 0) {
     if (isPaused) return "https://www.youtube.com/embed/" + videoId + "?autoplay=0&playsinline=1&rel=0&start=" + Math.floor(startSeconds);
-    const base = "https://www.youtube.com/embed/" + videoId + "?autoplay=1&enablejsapi=1&playsinline=1&rel=0&modestbranding=1&origin=" + window.location.origin;
+    const base = "https://www.youtube.com/embed/" + videoId + "?autoplay=1&enablejsapi=1&playsinline=1&rel=0&modestbranding=1&iv_load_policy=3&origin=" + window.location.origin;
     return startSeconds > 0 ? base + "&start=" + Math.floor(startSeconds) : base;
   }
   function handleResume() { watchedRef.current = resumeSeconds; startTimeRef.current = Date.now(); setWatchedSeconds(resumeSeconds); setShowResumePrompt(false); setIframeKey(k => k + 1); }
