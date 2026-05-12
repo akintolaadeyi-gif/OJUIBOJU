@@ -165,7 +165,9 @@ export default function MovieModal({ movie, onClose }) {
   const bigBtn = { ...btn,width:"72px",height:"72px",fontSize:"28px",background:"rgba(0,0,0,0.65)",border:"2px solid rgba(255,255,255,0.35)" };
 
   return (
-    <div style={{position:"fixed",inset:0,zIndex:50,background:"rgba(0,0,0,0.95)",display:"flex",alignItems:"flex-start",justifyContent:"center",overflowY:"auto",WebkitOverflowScrolling:"touch"}} onClick={onClose}>
+    <div style={{position:"fixed",inset:0,zIndex:50,background:"rgba(0,0,0,0.95)"}}>
+      <button onClick={onClose} style={{position:"fixed",top:"14px",right:"14px",background:"#f5a623",color:"#08040f",border:"none",borderRadius:"50%",width:"52px",height:"52px",fontSize:"26px",fontWeight:"900",cursor:"pointer",display:"flex",alignItems:"center",justifyContent:"center",zIndex:99999,boxShadow:"0 4px 20px rgba(0,0,0,0.9)",lineHeight:1}}>✕</button>
+      <div style={{position:"absolute",inset:0,overflowY:"auto",WebkitOverflowScrolling:"touch"}} onClick={onClose}>
       <div style={{background:"#0a0a0a",width:"100%",maxWidth:"760px",margin:"0 auto",position:"relative"}} className="modal-container" onClick={e => e.stopPropagation()}>
 
         <div style={{position:"relative",width:"100%",paddingTop:"56.25%",background:"black"}} onClick={handlePlayerTap => showControlsTemporarily()}>
@@ -261,8 +263,8 @@ export default function MovieModal({ movie, onClose }) {
           )}
         </div>
       </div>
-      {createPortal(<button onClick={onClose} style={{position:"fixed",top:"16px",right:"16px",background:"rgba(0,0,0,0.9)",color:"white",border:"2px solid rgba(255,255,255,0.5)",borderRadius:"50%",width:"50px",height:"50px",fontSize:"24px",cursor:"pointer",display:"flex",alignItems:"center",justifyContent:"center",zIndex:999999,backdropFilter:"blur(8px)",boxShadow:"0 4px 20px rgba(0,0,0,0.8)"}}>✕</button>, document.body)}
       <style>{"@media(min-width:640px){.modal-container{border-radius:20px!important;margin:24px auto!important;width:calc(100% - 48px)!important}}.hide-scrollbar::-webkit-scrollbar{display:none}.hide-scrollbar{-ms-overflow-style:none;scrollbar-width:none}"}</style>
     </div>
+      </div>
   );
 }
