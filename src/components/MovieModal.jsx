@@ -165,7 +165,8 @@ export default function MovieModal({ movie, onClose }) {
 
   return (
     <div style={{position:"fixed",inset:0,zIndex:50,background:"rgba(0,0,0,0.95)",display:"flex",alignItems:"flex-start",justifyContent:"center",overflowY:"auto",WebkitOverflowScrolling:"touch"}} onClick={onClose}>
-      <div style={{background:"#0a0a0a",width:"100%",maxWidth:"760px",margin:"0 auto"}} className="modal-container" onClick={e => e.stopPropagation()}>
+      <div style={{background:"#0a0a0a",width:"100%",maxWidth:"760px",margin:"0 auto",position:"relative"}} className="modal-container" onClick={e => e.stopPropagation()}>
+        <button onClick={onClose} style={{position:"absolute",top:"12px",right:"12px",background:"rgba(0,0,0,0.85)",color:"white",border:"1px solid rgba(255,255,255,0.25)",borderRadius:"50%",width:"44px",height:"44px",fontSize:"20px",cursor:"pointer",display:"flex",alignItems:"center",justifyContent:"center",zIndex:200,backdropFilter:"blur(8px)"}}>✕</button>
 
         <div style={{position:"relative",width:"100%",paddingTop:"56.25%",background:"black"}} onClick={handlePlayerTap => showControlsTemporarily()}>
           {loading ? (
@@ -176,7 +177,6 @@ export default function MovieModal({ movie, onClose }) {
                 title={activeVideo.title} style={{position:"absolute",top:0,left:0,width:"100%",height:"100%",border:"none"}}
                 allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowFullScreen />
 
-              <button onClick={(e)=>{e.stopPropagation();onClose();}} style={{position:"absolute",top:"10px",right:"10px",background:"rgba(0,0,0,0.75)",color:"white",border:"none",borderRadius:"50%",width:"44px",height:"44px",fontSize:"20px",cursor:"pointer",display:"flex",alignItems:"center",justifyContent:"center",zIndex:50,backdropFilter:"blur(4px)"}}>✕</button>
 {!showResumePrompt && (
                 <div style={{position:"absolute",inset:0,opacity:showControls?1:0,transition:"opacity 0.3s",pointerEvents:showControls?"auto":"none"}} onClick={showControlsTemporarily}>
                   <div style={{position:"absolute",top:0,left:0,right:0,padding:"12px 16px",background:"linear-gradient(to bottom,rgba(0,0,0,0.75),transparent)",display:"flex",justifyContent:"flex-end",alignItems:"center"}}>
