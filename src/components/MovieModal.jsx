@@ -1,5 +1,5 @@
+cat > /Users/macair/ojuiboju/src/components/MovieModal.jsx << 'ENDOFFILE'
 import { useState, useEffect, useRef } from "react";
-import { createPortal } from "react-dom";
 
 function saveProgress(youtubeId, seconds) {
   if (!youtubeId || !seconds || seconds < 5) return;
@@ -57,7 +57,7 @@ export default function MovieModal({ movie, onClose }) {
   }, []);
   useEffect(() => {
     setLoading(true);
-    fetch("https://ojuiboju-production.up.railway.app" + "/api/youtube-search?q=" + encodeURIComponent(movie.title))
+    fetch("https://ojuiboju-production.up.railway.app/api/youtube-search?q=" + encodeURIComponent(movie.title))
       .then(r => r.json())
       .then(data => {
         setVideos(data.videos || []);
@@ -138,7 +138,6 @@ export default function MovieModal({ movie, onClose }) {
     if (saved > 10) { setResumeSeconds(saved); setShowResumePrompt(true); }
     else { setResumeSeconds(0); setShowResumePrompt(false); }
     setActiveVideo(v);
-    setIsPaused(false);
     setIframeKey(k => k + 1);
   }
   function buildEmbedUrl(videoId, startSeconds = 0) {
@@ -167,110 +166,104 @@ export default function MovieModal({ movie, onClose }) {
   return (
     <div style={{position:"fixed",inset:0,zIndex:50,background:"rgba(0,0,0,0.95)",display:"flex",flexDirection:"column"}}>
 
-      <div style={{position:"fixed",top:0,left:0,right:0,zIndex:99999,background:"#0a0a0a",display:"flex",alignItems:"center",justifyContent:"space-between",padding:"10px 16px",borderBottom:"1px solid rgba(255,255,255,0.1)"}}><span style={{color:"#f5a623",fontWeight:"800",fontSize:"14px",letterSpacing:"0.05em"}}>OJÚ IBOJÚ</span><button onClick={onClose} style={{background:"#f5a623",color:"#08040f",border:"none",borderRadius:"20px",padding:"8px 18px",fontSize:"14px",fontWeight:"900",cursor:"pointer"}}>✕ Close</button></div>
-      <div style={{position:"fixed",top:"44px",left:0,right:0,bottom:0,overflowY:"auto",WebkitOverflowScrolling:"touch"}} onClick={onClose}>
-      <div style={{background:"#0a0a0a",width:"100%",maxWidth:"760px",margin:"0 auto",position:"relative"}} className="modal-container" onClick={e => e.stopPropagation()}>
+      {/* STICKY TOP BAR - always visible above everything */}
+      <div style={{flexShrink:0,background:"#0a0a0a",borderBottom:"1px solid rgba(255,255,255,0.1)",display:"flex",alignItems:"center",justifyContent:"space-between",padding:"10px 16px",zIndex:9999}}>
+        <span style={{color:"#f5a623",fontWeight:"800",fontSize:"15px",letterSpacing:"0.05em"}}>OJÚ IBOJÚ</span>
+        <button onClick={onClose} style={{background:"#f5a623",color:"#08040f",border:"none",borderRadius:"20px",padding:"8px 20px",fontSize:"14px",fontWeight:"900",cursor:"pointer"}}>✕ Close</button>
+      </div>
 
+      {/* SCROLLABLE CONTENT */}
+      <div style={{flex:1,overflowY:"auto",WebkitOverflowScrolling:"touch"}} onClick={onClose}>
+        <div style={{background:"#0a0a0a",width:"100%",maxWidth:"760px",margin:"0 auto"}} className="modal-container" onClick={e => e.stopPropagation()}>
 
-        <div style={{position:"relative",width:"100%",paddingTop:"56.25%",background:"black"}} onClick={handlePlayerTap => showControlsTemporarily()}>
-          {loading ? (
-            <div style={{position:"absolute",inset:0,display:"flex",alignItems:"center",justifyContent:"center"}}><p style={{color:"rgba(255,255,255,0.4)",fontSize:"14px"}}>Finding videos...</p></div>
-          ) : activeVideo ? (
-            <>
-              <iframe key={iframeKey + activeVideo.id} src={buildEmbedUrl(activeVideo.id, showResumePrompt ? 0 : watchedRef.current)}
-                title={activeVideo.title} style={{position:"absolute",top:0,left:0,width:"100%",height:"100%",border:"none"}}
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowFullScreen />
-
-{!showResumePrompt && (
-                <div style={{position:"absolute",inset:0,opacity:showControls?1:0,transition:"opacity 0.3s",pointerEvents:showControls?"auto":"none"}} onClick={showControlsTemporarily}>
-                  <div style={{position:"absolute",top:0,left:0,right:0,padding:"12px 16px",background:"linear-gradient(to bottom,rgba(0,0,0,0.75),transparent)",display:"flex",justifyContent:"flex-end",alignItems:"center"}}>
-                    <button onClick={e=>{e.stopPropagation();toggleWatchlist();}} style={{...btn,width:"40px",height:"40px",fontSize:"18px",color:inWatchlist?"#f5a623":"white"}}>{inWatchlist?"★":"☆"}</button>
-                  </div>
-                  <div style={{position:"absolute",inset:0,display:"flex",alignItems:"center",justifyContent:"center",gap:"28px"}}>
-                    <button onClick={e=>{e.stopPropagation();handleSkip(-10);}} style={btn}>
-                      <span style={{fontSize:"24px"}}>↺</span>
-                      <span style={{position:"absolute",bottom:"12px",fontSize:"9px",fontWeight:"800"}}>10</span>
-                    </button>
-                    <button onClick={e=>{e.stopPropagation();handlePlayPause();}} style={bigBtn}>{isPaused?"▶":"⏸"}</button>
-                    <button onClick={e=>{e.stopPropagation();handleSkip(10);}} style={btn}>
-                      <span style={{fontSize:"24px"}}>↻</span>
-                      <span style={{position:"absolute",bottom:"12px",fontSize:"9px",fontWeight:"800"}}>10</span>
-                    </button>
-                  </div>
-                  <div style={{position:"absolute",bottom:0,left:0,right:0,padding:"10px 16px 14px",background:"linear-gradient(to top,rgba(0,0,0,0.85),transparent)"}}>
-                    <div style={{display:"flex",alignItems:"center",gap:"10px"}}>
-                      <span style={{color:"white",fontSize:"12px",fontWeight:"700",whiteSpace:"nowrap",minWidth:"40px"}}>{formatTime(watchedSeconds)}</span>
-                      <div style={{flex:1,height:"3px",background:"rgba(255,255,255,0.25)",borderRadius:"2px",position:"relative"}}>
-                        <div style={{height:"100%",width:"40%",background:"#f5a623",borderRadius:"2px"}} />
-                        <div style={{position:"absolute",top:"-5px",left:"40%",transform:"translateX(-50%)",width:"13px",height:"13px",borderRadius:"50%",background:"#f5a623",boxShadow:"0 0 6px rgba(245,166,35,0.8)"}} />
+          <div style={{position:"relative",width:"100%",paddingTop:"56.25%",background:"black"}}>
+            {loading ? (
+              <div style={{position:"absolute",inset:0,display:"flex",alignItems:"center",justifyContent:"center"}}><p style={{color:"rgba(255,255,255,0.4)",fontSize:"14px"}}>Finding videos...</p></div>
+            ) : activeVideo ? (
+              <>
+                <iframe key={iframeKey + activeVideo.id} src={buildEmbedUrl(activeVideo.id, showResumePrompt ? 0 : watchedRef.current)}
+                  title={activeVideo.title} style={{position:"absolute",top:0,left:0,width:"100%",height:"100%",border:"none"}}
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowFullScreen />
+                {!showResumePrompt && (
+                  <div style={{position:"absolute",inset:0,opacity:showControls?1:0,transition:"opacity 0.3s",pointerEvents:showControls?"auto":"none"}} onClick={showControlsTemporarily}>
+                    <div style={{position:"absolute",top:0,left:0,right:0,padding:"12px 16px",background:"linear-gradient(to bottom,rgba(0,0,0,0.75),transparent)",display:"flex",justifyContent:"flex-end"}}>
+                      <button onClick={e=>{e.stopPropagation();toggleWatchlist();}} style={{...btn,width:"40px",height:"40px",fontSize:"18px",color:inWatchlist?"#f5a623":"white"}}>{inWatchlist?"★":"☆"}</button>
+                    </div>
+                    <div style={{position:"absolute",inset:0,display:"flex",alignItems:"center",justifyContent:"center",gap:"28px"}}>
+                      <button onClick={e=>{e.stopPropagation();handleSkip(-10);}} style={btn}><span style={{fontSize:"24px"}}>↺</span><span style={{position:"absolute",bottom:"12px",fontSize:"9px",fontWeight:"800"}}>10</span></button>
+                      <button onClick={e=>{e.stopPropagation();handlePlayPause();}} style={bigBtn}>{isPaused?"▶":"⏸"}</button>
+                      <button onClick={e=>{e.stopPropagation();handleSkip(10);}} style={btn}><span style={{fontSize:"24px"}}>↻</span><span style={{position:"absolute",bottom:"12px",fontSize:"9px",fontWeight:"800"}}>10</span></button>
+                    </div>
+                    <div style={{position:"absolute",bottom:0,left:0,right:0,padding:"10px 16px 14px",background:"linear-gradient(to top,rgba(0,0,0,0.85),transparent)"}}>
+                      <div style={{display:"flex",alignItems:"center",gap:"10px"}}>
+                        <span style={{color:"white",fontSize:"12px",fontWeight:"700",whiteSpace:"nowrap"}}>{formatTime(watchedSeconds)}</span>
+                        <div style={{flex:1,height:"3px",background:"rgba(255,255,255,0.25)",borderRadius:"2px",position:"relative"}}>
+                          <div style={{height:"100%",width:"40%",background:"#f5a623",borderRadius:"2px"}} />
+                          <div style={{position:"absolute",top:"-5px",left:"40%",transform:"translateX(-50%)",width:"13px",height:"13px",borderRadius:"50%",background:"#f5a623"}} />
+                        </div>
+                        <span style={{color:"rgba(255,255,255,0.45)",fontSize:"11px"}}>LIVE</span>
                       </div>
-                      <span style={{color:"rgba(255,255,255,0.45)",fontSize:"11px",whiteSpace:"nowrap"}}>LIVE</span>
                     </div>
                   </div>
-                </div>
-              )}
-
-              {showResumePrompt && (
-                <div style={{position:"absolute",inset:0,background:"rgba(0,0,0,0.85)",display:"flex",flexDirection:"column",alignItems:"center",justifyContent:"center",gap:"16px",zIndex:20,padding:"20px"}}>
-                  <p style={{color:"white",fontWeight:"700",fontSize:"18px",marginBottom:"4px",textAlign:"center"}}>Continue Watching?</p>
-                  <p style={{color:"rgba(255,255,255,0.5)",fontSize:"14px",marginBottom:"8px"}}>You stopped at <span style={{color:"#f5a623",fontWeight:"600"}}>{formatTime(resumeSeconds)}</span></p>
-                  <div style={{display:"flex",gap:"12px"}}>
-                    <button onClick={handleResume} style={{padding:"13px 26px",borderRadius:"14px",background:"#f5a623",color:"#08040f",fontWeight:"800",fontSize:"15px",border:"none",cursor:"pointer"}}>▶ Resume</button>
-                    <button onClick={handleStartOver} style={{padding:"13px 26px",borderRadius:"14px",background:"rgba(255,255,255,0.1)",border:"1px solid rgba(255,255,255,0.2)",color:"white",fontWeight:"600",fontSize:"15px",cursor:"pointer"}}>Start Over</button>
+                )}
+                {showResumePrompt && (
+                  <div style={{position:"absolute",inset:0,background:"rgba(0,0,0,0.85)",display:"flex",flexDirection:"column",alignItems:"center",justifyContent:"center",gap:"16px",zIndex:20,padding:"20px"}}>
+                    <p style={{color:"white",fontWeight:"700",fontSize:"18px",textAlign:"center"}}>Continue Watching?</p>
+                    <p style={{color:"rgba(255,255,255,0.5)",fontSize:"14px"}}>You stopped at <span style={{color:"#f5a623",fontWeight:"600"}}>{formatTime(resumeSeconds)}</span></p>
+                    <div style={{display:"flex",gap:"12px"}}>
+                      <button onClick={handleResume} style={{padding:"13px 26px",borderRadius:"14px",background:"#f5a623",color:"#08040f",fontWeight:"800",fontSize:"15px",border:"none",cursor:"pointer"}}>▶ Resume</button>
+                      <button onClick={handleStartOver} style={{padding:"13px 26px",borderRadius:"14px",background:"rgba(255,255,255,0.1)",border:"1px solid rgba(255,255,255,0.2)",color:"white",fontWeight:"600",fontSize:"15px",cursor:"pointer"}}>Start Over</button>
+                    </div>
                   </div>
-                </div>
-              )}
-            </>
-          ) : (
-            <div style={{position:"absolute",inset:0,display:"flex",alignItems:"center",justifyContent:"center"}}><p style={{color:"rgba(255,255,255,0.4)",fontSize:"14px"}}>No videos found</p></div>
-          )}
-        </div>
-
-        <div style={{background:"#111",padding:"10px 16px",display:"flex",alignItems:"center",justifyContent:"space-between"}}>
-          <span style={{color:"rgba(255,255,255,0.4)",fontSize:"11px",fontWeight:"700",letterSpacing:"0.1em",textTransform:"uppercase"}}>← Back</span>
-          <button onClick={onClose} style={{background:"#f5a623",color:"#08040f",border:"none",borderRadius:"20px",padding:"8px 20px",fontSize:"13px",fontWeight:"800",cursor:"pointer"}}>✕ Close</button>
-        </div>
-        <div style={{padding:"12px 16px 0"}}>
-            <a href={activeVideo ? `https://www.youtube.com/watch?v=${activeVideo.id}` : "#"} target="_blank" rel="noreferrer"
-              style={{display:"flex",alignItems:"center",justifyContent:"center",gap:"10px",width:"100%",padding:"13px",borderRadius:"14px",background:"#ff0000",color:"white",fontWeight:"800",fontSize:"15px",textDecoration:"none",marginBottom:"4px"}}>
-              <span style={{fontSize:"20px"}}>▶</span> Watch on YouTube
-            </a>
+                )}
+              </>
+            ) : (
+              <div style={{position:"absolute",inset:0,display:"flex",alignItems:"center",justifyContent:"center"}}><p style={{color:"rgba(255,255,255,0.4)",fontSize:"14px"}}>No videos found</p></div>
+            )}
           </div>
+
           <div style={{padding:"16px"}}>
-          <div style={{display:"flex",alignItems:"flex-start",justifyContent:"space-between",gap:"12px",marginBottom:"10px"}}>
-            <div style={{flex:1,minWidth:0}}>
-              <h2 style={{color:"white",fontWeight:"700",fontSize:"16px",lineHeight:"1.3",marginBottom:"4px"}}>{movie.title}</h2>
-              <p style={{color:"rgba(255,255,255,0.4)",fontSize:"12px"}}>{movie.year} · {movie.genre}</p>
-            </div>
-            <button onClick={toggleWatchlist} style={{flexShrink:0,padding:"10px 16px",borderRadius:"12px",fontSize:"13px",fontWeight:"700",cursor:"pointer",whiteSpace:"nowrap",background:inWatchlist?"#f5a623":"rgba(255,255,255,0.05)",color:inWatchlist?"#08040f":"rgba(255,255,255,0.6)",border:inWatchlist?"none":"1px solid rgba(255,255,255,0.1)"}}>
-              {inWatchlist?"✓ Saved":"+ Watchlist"}
-            </button>
-          </div>
-          <p style={{color:"rgba(255,255,255,0.55)",fontSize:"13px",lineHeight:"1.7",marginBottom:"12px"}}>{movie.description}</p>
-          <div style={{display:"flex",flexWrap:"wrap",gap:"6px",marginBottom:"16px"}}>
-            {movie.tags.map(tag => (<span key={tag} style={{fontSize:"11px",padding:"3px 10px",borderRadius:"20px",background:"rgba(245,166,35,0.1)",color:"rgba(245,166,35,0.8)",border:"1px solid rgba(245,166,35,0.2)"}}>{tag}</span>))}
-          </div>
-          {videos.length > 0 && (
-            <div>
-              <p style={{color:"rgba(255,255,255,0.3)",fontSize:"10px",fontWeight:"700",letterSpacing:"0.15em",textTransform:"uppercase",marginBottom:"10px"}}>Related Videos</p>
-              <div style={{display:"flex",gap:"10px",overflowX:"auto",paddingBottom:"8px",WebkitOverflowScrolling:"touch"}} className="hide-scrollbar">
-                {videos.map(v => {
-                  const savedSecs = getSavedProgress(v.id);
-                  return (
-                    <div key={v.id} onClick={() => handleVideoSelect(v)} style={{flexShrink:0,width:"140px",cursor:"pointer",borderRadius:"10px",overflow:"hidden",border:"1px solid "+(activeVideo&&activeVideo.id===v.id?"#f5a623":"rgba(255,255,255,0.1)"),position:"relative"}}>
-                      <img src={v.thumbnail} alt={v.title} style={{width:"100%",aspectRatio:"16/9",objectFit:"cover",display:"block"}} />
-                      {savedSecs > 10 && (<div style={{position:"absolute",top:"5px",left:"5px",background:"#f5a623",color:"#08040f",fontSize:"9px",fontWeight:"700",padding:"2px 6px",borderRadius:"6px"}}>{formatTime(savedSecs)}</div>)}
-                      <p style={{color:"rgba(255,255,255,0.6)",fontSize:"11px",padding:"6px 8px",lineHeight:"1.4",display:"-webkit-box",WebkitLineClamp:2,WebkitBoxOrient:"vertical",overflow:"hidden"}}>{v.title}</p>
-                    </div>
-                  );
-                })}
+            <div style={{display:"flex",alignItems:"flex-start",justifyContent:"space-between",gap:"12px",marginBottom:"10px"}}>
+              <div style={{flex:1,minWidth:0}}>
+                <h2 style={{color:"white",fontWeight:"700",fontSize:"16px",lineHeight:"1.3",marginBottom:"4px"}}>{movie.title}</h2>
+                <p style={{color:"rgba(255,255,255,0.4)",fontSize:"12px"}}>{movie.year} · {movie.genre}</p>
               </div>
+              <button onClick={toggleWatchlist} style={{flexShrink:0,padding:"10px 16px",borderRadius:"12px",fontSize:"13px",fontWeight:"700",cursor:"pointer",whiteSpace:"nowrap",background:inWatchlist?"#f5a623":"rgba(255,255,255,0.05)",color:inWatchlist?"#08040f":"rgba(255,255,255,0.6)",border:inWatchlist?"none":"1px solid rgba(255,255,255,0.1)"}}>
+                {inWatchlist?"✓ Saved":"+ Watchlist"}
+              </button>
             </div>
-          )}
+            <p style={{color:"rgba(255,255,255,0.55)",fontSize:"13px",lineHeight:"1.7",marginBottom:"12px"}}>{movie.description}</p>
+            <div style={{display:"flex",flexWrap:"wrap",gap:"6px",marginBottom:"16px"}}>
+              {movie.tags.map(tag => (<span key={tag} style={{fontSize:"11px",padding:"3px 10px",borderRadius:"20px",background:"rgba(245,166,35,0.1)",color:"rgba(245,166,35,0.8)",border:"1px solid rgba(245,166,35,0.2)"}}>{tag}</span>))}
+            </div>
+            {activeVideo && (
+              <a href={`https://www.youtube.com/watch?v=${activeVideo.id}`} target="_blank" rel="noreferrer"
+                style={{display:"flex",alignItems:"center",justifyContent:"center",gap:"8px",width:"100%",padding:"12px",borderRadius:"12px",background:"#ff0000",color:"white",fontWeight:"800",fontSize:"14px",textDecoration:"none",marginBottom:"16px"}}>
+                ▶ Watch on YouTube
+              </a>
+            )}
+            {videos.length > 0 && (
+              <div>
+                <p style={{color:"rgba(255,255,255,0.3)",fontSize:"10px",fontWeight:"700",letterSpacing:"0.15em",textTransform:"uppercase",marginBottom:"10px"}}>Related Videos</p>
+                <div style={{display:"flex",gap:"10px",overflowX:"auto",paddingBottom:"8px"}} className="hide-scrollbar">
+                  {videos.map(v => {
+                    const savedSecs = getSavedProgress(v.id);
+                    return (
+                      <div key={v.id} onClick={() => handleVideoSelect(v)} style={{flexShrink:0,width:"140px",cursor:"pointer",borderRadius:"10px",overflow:"hidden",border:"1px solid "+(activeVideo&&activeVideo.id===v.id?"#f5a623":"rgba(255,255,255,0.1)"),position:"relative"}}>
+                        <img src={v.thumbnail} alt={v.title} style={{width:"100%",aspectRatio:"16/9",objectFit:"cover",display:"block"}} />
+                        {savedSecs > 10 && (<div style={{position:"absolute",top:"5px",left:"5px",background:"#f5a623",color:"#08040f",fontSize:"9px",fontWeight:"700",padding:"2px 6px",borderRadius:"6px"}}>{formatTime(savedSecs)}</div>)}
+                        <p style={{color:"rgba(255,255,255,0.6)",fontSize:"11px",padding:"6px 8px",lineHeight:"1.4",display:"-webkit-box",WebkitLineClamp:2,WebkitBoxOrient:"vertical",overflow:"hidden"}}>{v.title}</p>
+                      </div>
+                    );
+                  })}
+                </div>
+              </div>
+            )}
+          </div>
         </div>
       </div>
-      <style>{"@media(min-width:640px){.modal-container{border-radius:20px!important;margin:24px auto!important;width:calc(100% - 48px)!important}}.hide-scrollbar::-webkit-scrollbar{display:none}.hide-scrollbar{-ms-overflow-style:none;scrollbar-width:none}"}</style>
+      <style>{"@media(min-width:640px){.modal-container{border-radius:20px!important;width:calc(100% - 48px)!important}}.hide-scrollbar::-webkit-scrollbar{display:none}.hide-scrollbar{-ms-overflow-style:none;scrollbar-width:none}"}</style>
     </div>
-      </div>
   );
 }
+ENDOFFILEcd /Users/macair/ojuiboju && git add . && git commit -m "Clean rewrite of MovieModal with sticky close bar" && git push origin main
