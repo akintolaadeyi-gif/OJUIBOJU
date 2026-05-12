@@ -166,13 +166,10 @@ export default function MovieModal({ movie, onClose }) {
 
   return (
     <div style={{position:"fixed",inset:0,zIndex:50,background:"rgba(0,0,0,0.95)"}}>
-      <button onClick={onClose} style={{position:"fixed",top:"14px",right:"14px",background:"#f5a623",color:"#08040f",border:"none",borderRadius:"50%",width:"52px",height:"52px",fontSize:"26px",fontWeight:"900",cursor:"pointer",display:"flex",alignItems:"center",justifyContent:"center",zIndex:99999,boxShadow:"0 4px 20px rgba(0,0,0,0.9)",lineHeight:1}}>✕</button>
+
       <div style={{position:"absolute",inset:0,overflowY:"auto",WebkitOverflowScrolling:"touch"}} onClick={onClose}>
       <div style={{background:"#0a0a0a",width:"100%",maxWidth:"760px",margin:"0 auto",position:"relative"}} className="modal-container" onClick={e => e.stopPropagation()}>
-        <div style={{background:"#0a0a0a",display:"flex",alignItems:"center",justifyContent:"space-between",padding:"10px 14px"}}>
-          <span style={{color:"rgba(255,255,255,0.5)",fontSize:"12px",fontWeight:"700",letterSpacing:"0.1em"}}>OJU IBOJU</span>
-          <button onClick={onClose} style={{background:"rgba(255,255,255,0.1)",color:"white",border:"1px solid rgba(255,255,255,0.2)",borderRadius:"50%",width:"36px",height:"36px",fontSize:"18px",cursor:"pointer",display:"flex",alignItems:"center",justifyContent:"center"}}>✕</button>
-        </div>
+
 
         <div style={{position:"relative",width:"100%",paddingTop:"56.25%",background:"black"}} onClick={handlePlayerTap => showControlsTemporarily()}>
           {loading ? (
@@ -228,6 +225,10 @@ export default function MovieModal({ movie, onClose }) {
           )}
         </div>
 
+        <div style={{background:"#111",padding:"10px 16px",display:"flex",alignItems:"center",justifyContent:"space-between"}}>
+          <span style={{color:"rgba(255,255,255,0.4)",fontSize:"11px",fontWeight:"700",letterSpacing:"0.1em",textTransform:"uppercase"}}>← Back</span>
+          <button onClick={onClose} style={{background:"#f5a623",color:"#08040f",border:"none",borderRadius:"20px",padding:"8px 20px",fontSize:"13px",fontWeight:"800",cursor:"pointer"}}>✕ Close</button>
+        </div>
         <div style={{padding:"12px 16px 0"}}>
             <a href={activeVideo ? `https://www.youtube.com/watch?v=${activeVideo.id}` : "#"} target="_blank" rel="noreferrer"
               style={{display:"flex",alignItems:"center",justifyContent:"center",gap:"10px",width:"100%",padding:"13px",borderRadius:"14px",background:"#ff0000",color:"white",fontWeight:"800",fontSize:"15px",textDecoration:"none",marginBottom:"4px"}}>
