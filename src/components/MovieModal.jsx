@@ -1,4 +1,5 @@
 import { useState, useEffect, useRef } from "react";
+import { createPortal } from "react-dom";
 
 function saveProgress(youtubeId, seconds) {
   if (!youtubeId || !seconds || seconds < 5) return;
@@ -165,7 +166,6 @@ export default function MovieModal({ movie, onClose }) {
 
   return (
     <div style={{position:"fixed",inset:0,zIndex:50,background:"rgba(0,0,0,0.95)",display:"flex",alignItems:"flex-start",justifyContent:"center",overflowY:"auto",WebkitOverflowScrolling:"touch"}} onClick={onClose}>
-      <button onClick={onClose} style={{position:"fixed",top:"16px",right:"16px",background:"rgba(0,0,0,0.9)",color:"white",border:"2px solid rgba(255,255,255,0.4)",borderRadius:"50%",width:"48px",height:"48px",fontSize:"22px",cursor:"pointer",display:"flex",alignItems:"center",justifyContent:"center",zIndex:9999,backdropFilter:"blur(8px)"}}>✕</button>
       <div style={{background:"#0a0a0a",width:"100%",maxWidth:"760px",margin:"0 auto",position:"relative"}} className="modal-container" onClick={e => e.stopPropagation()}>
 
         <div style={{position:"relative",width:"100%",paddingTop:"56.25%",background:"black"}} onClick={handlePlayerTap => showControlsTemporarily()}>
@@ -261,6 +261,7 @@ export default function MovieModal({ movie, onClose }) {
           )}
         </div>
       </div>
+      {createPortal(<button onClick={onClose} style={{position:"fixed",top:"16px",right:"16px",background:"rgba(0,0,0,0.9)",color:"white",border:"2px solid rgba(255,255,255,0.5)",borderRadius:"50%",width:"50px",height:"50px",fontSize:"24px",cursor:"pointer",display:"flex",alignItems:"center",justifyContent:"center",zIndex:999999,backdropFilter:"blur(8px)",boxShadow:"0 4px 20px rgba(0,0,0,0.8)"}}>✕</button>, document.body)}
       <style>{"@media(min-width:640px){.modal-container{border-radius:20px!important;margin:24px auto!important;width:calc(100% - 48px)!important}}.hide-scrollbar::-webkit-scrollbar{display:none}.hide-scrollbar{-ms-overflow-style:none;scrollbar-width:none}"}</style>
     </div>
   );
