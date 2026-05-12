@@ -172,7 +172,7 @@ export default function MovieModal({ movie, onClose }) {
             <div style={{position:"absolute",inset:0,display:"flex",alignItems:"center",justifyContent:"center"}}><p style={{color:"rgba(255,255,255,0.4)",fontSize:"14px"}}>Finding videos...</p></div>
           ) : activeVideo ? (
             <>
-              <iframe key={iframeKey + activeVideo.id} src={buildEmbedUrl(activeVideo.id, showResumePrompt ? 0 : watchedRef.current)}
+              <iframe onError={()=>window.open(`https://www.youtube.com/watch?v=${activeVideo.id}`,"_blank")} key={iframeKey + activeVideo.id} src={buildEmbedUrl(activeVideo.id, showResumePrompt ? 0 : watchedRef.current)}
                 title={activeVideo.title} style={{position:"absolute",top:0,left:0,width:"100%",height:"100%",border:"none"}}
                 allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowFullScreen />
 
@@ -207,6 +207,12 @@ export default function MovieModal({ movie, onClose }) {
                 </div>
               )}
 
+              {activeVideo && (
+                <a href={`https://www.youtube.com/watch?v=${activeVideo.id}`} target="_blank" rel="noreferrer"
+                  style={{position:"absolute",bottom:"60px",left:"50%",transform:"translateX(-50%)",zIndex:25,background:"#ff0000",color:"white",padding:"10px 20px",borderRadius:"10px",fontWeight:"700",fontSize:"13px",textDecoration:"none",display:"flex",alignItems:"center",gap:"8px",opacity:0.9}}>
+                  ▶ Watch on YouTube
+                </a>
+              )}
               {showResumePrompt && (
                 <div style={{position:"absolute",inset:0,background:"rgba(0,0,0,0.85)",display:"flex",flexDirection:"column",alignItems:"center",justifyContent:"center",gap:"16px",zIndex:20,padding:"20px"}}>
                   <p style={{color:"white",fontWeight:"700",fontSize:"18px",marginBottom:"4px",textAlign:"center"}}>Continue Watching?</p>
