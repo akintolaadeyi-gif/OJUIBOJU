@@ -169,6 +169,10 @@ export default function MovieModal({ movie, onClose }) {
       <button onClick={onClose} style={{position:"fixed",top:"14px",right:"14px",background:"#f5a623",color:"#08040f",border:"none",borderRadius:"50%",width:"52px",height:"52px",fontSize:"26px",fontWeight:"900",cursor:"pointer",display:"flex",alignItems:"center",justifyContent:"center",zIndex:99999,boxShadow:"0 4px 20px rgba(0,0,0,0.9)",lineHeight:1}}>✕</button>
       <div style={{position:"absolute",inset:0,overflowY:"auto",WebkitOverflowScrolling:"touch"}} onClick={onClose}>
       <div style={{background:"#0a0a0a",width:"100%",maxWidth:"760px",margin:"0 auto",position:"relative"}} className="modal-container" onClick={e => e.stopPropagation()}>
+        <div style={{background:"#0a0a0a",display:"flex",alignItems:"center",justifyContent:"space-between",padding:"10px 14px"}}>
+          <span style={{color:"rgba(255,255,255,0.5)",fontSize:"12px",fontWeight:"700",letterSpacing:"0.1em"}}>OJU IBOJU</span>
+          <button onClick={onClose} style={{background:"rgba(255,255,255,0.1)",color:"white",border:"1px solid rgba(255,255,255,0.2)",borderRadius:"50%",width:"36px",height:"36px",fontSize:"18px",cursor:"pointer",display:"flex",alignItems:"center",justifyContent:"center"}}>✕</button>
+        </div>
 
         <div style={{position:"relative",width:"100%",paddingTop:"56.25%",background:"black"}} onClick={handlePlayerTap => showControlsTemporarily()}>
           {loading ? (
