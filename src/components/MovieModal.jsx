@@ -165,9 +165,10 @@ export default function MovieModal({ movie, onClose }) {
   const bigBtn = { ...btn,width:"72px",height:"72px",fontSize:"28px",background:"rgba(0,0,0,0.65)",border:"2px solid rgba(255,255,255,0.35)" };
 
   return (
-    <div style={{position:"fixed",inset:0,zIndex:50,background:"rgba(0,0,0,0.95)"}}>
+    <div style={{position:"fixed",inset:0,zIndex:50,background:"rgba(0,0,0,0.95)",display:"flex",flexDirection:"column"}}>
 
-      <div style={{position:"absolute",inset:0,overflowY:"auto",WebkitOverflowScrolling:"touch"}} onClick={onClose}>
+      <div style={{position:"fixed",top:0,left:0,right:0,zIndex:99999,background:"#0a0a0a",display:"flex",alignItems:"center",justifyContent:"space-between",padding:"10px 16px",borderBottom:"1px solid rgba(255,255,255,0.1)"}}><span style={{color:"#f5a623",fontWeight:"800",fontSize:"14px",letterSpacing:"0.05em"}}>OJÚ IBOJÚ</span><button onClick={onClose} style={{background:"#f5a623",color:"#08040f",border:"none",borderRadius:"20px",padding:"8px 18px",fontSize:"14px",fontWeight:"900",cursor:"pointer"}}>✕ Close</button></div>
+      <div style={{position:"fixed",top:"44px",left:0,right:0,bottom:0,overflowY:"auto",WebkitOverflowScrolling:"touch"}} onClick={onClose}>
       <div style={{background:"#0a0a0a",width:"100%",maxWidth:"760px",margin:"0 auto",position:"relative"}} className="modal-container" onClick={e => e.stopPropagation()}>
 
 
