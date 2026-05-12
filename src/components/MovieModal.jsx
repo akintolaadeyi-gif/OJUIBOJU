@@ -172,7 +172,7 @@ export default function MovieModal({ movie, onClose }) {
             <div style={{position:"absolute",inset:0,display:"flex",alignItems:"center",justifyContent:"center"}}><p style={{color:"rgba(255,255,255,0.4)",fontSize:"14px"}}>Finding videos...</p></div>
           ) : activeVideo ? (
             <>
-              <iframe onError={()=>window.open(`https://www.youtube.com/watch?v=${activeVideo.id}`,"_blank")} key={iframeKey + activeVideo.id} src={buildEmbedUrl(activeVideo.id, showResumePrompt ? 0 : watchedRef.current)}
+              <iframe key={iframeKey + activeVideo.id} src={buildEmbedUrl(activeVideo.id, showResumePrompt ? 0 : watchedRef.current)}
                 title={activeVideo.title} style={{position:"absolute",top:0,left:0,width:"100%",height:"100%",border:"none"}}
                 allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowFullScreen />
 
@@ -229,7 +229,13 @@ export default function MovieModal({ movie, onClose }) {
           )}
         </div>
 
-        <div style={{padding:"16px"}}>
+        <div style={{padding:"12px 16px 0"}}>
+            <a href={activeVideo ? `https://www.youtube.com/watch?v=${activeVideo.id}` : "#"} target="_blank" rel="noreferrer"
+              style={{display:"flex",alignItems:"center",justifyContent:"center",gap:"10px",width:"100%",padding:"13px",borderRadius:"14px",background:"#ff0000",color:"white",fontWeight:"800",fontSize:"15px",textDecoration:"none",marginBottom:"4px"}}>
+              <span style={{fontSize:"20px"}}>▶</span> Watch on YouTube
+            </a>
+          </div>
+          <div style={{padding:"16px"}}>
           <div style={{display:"flex",alignItems:"flex-start",justifyContent:"space-between",gap:"12px",marginBottom:"10px"}}>
             <div style={{flex:1,minWidth:0}}>
               <h2 style={{color:"white",fontWeight:"700",fontSize:"16px",lineHeight:"1.3",marginBottom:"4px"}}>{movie.title}</h2>
