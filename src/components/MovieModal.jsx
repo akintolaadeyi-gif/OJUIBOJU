@@ -176,8 +176,7 @@ export default function MovieModal({ movie, onClose }) {
                 title={activeVideo.title} style={{position:"absolute",top:0,left:0,width:"100%",height:"100%",border:"none"}}
                 allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowFullScreen />
 
-              <button onClick={(e)=>{e.stopPropagation();onClose();}} style={{position:"absolute",top:"10px",right:"10px",background:"rgba(0,0,0,0.7)",color:"white",border:"none",borderRadius:"50%",width:"40px",height:"40px",fontSize:"18px",cursor:"pointer",display:"flex",alignItems:"center",justifyContent:"center",zIndex:30,backdropFilter:"blur(4px)"}}>✕</button>
-<button onClick={(e)=>{e.stopPropagation();onClose();}} style={{position:"absolute",top:"10px",right:"10px",background:"rgba(0,0,0,0.75)",color:"white",border:"none",borderRadius:"50%",width:"44px",height:"44px",fontSize:"20px",cursor:"pointer",display:"flex",alignItems:"center",justifyContent:"center",zIndex:50,backdropFilter:"blur(4px)"}}>✕</button>
+              <button onClick={(e)=>{e.stopPropagation();onClose();}} style={{position:"absolute",top:"10px",right:"10px",background:"rgba(0,0,0,0.75)",color:"white",border:"none",borderRadius:"50%",width:"44px",height:"44px",fontSize:"20px",cursor:"pointer",display:"flex",alignItems:"center",justifyContent:"center",zIndex:50,backdropFilter:"blur(4px)"}}>✕</button>
 {!showResumePrompt && (
                 <div style={{position:"absolute",inset:0,opacity:showControls?1:0,transition:"opacity 0.3s",pointerEvents:showControls?"auto":"none"}} onClick={showControlsTemporarily}>
                   <div style={{position:"absolute",top:0,left:0,right:0,padding:"12px 16px",background:"linear-gradient(to bottom,rgba(0,0,0,0.75),transparent)",display:"flex",justifyContent:"flex-end",alignItems:"center"}}>
@@ -207,12 +206,6 @@ export default function MovieModal({ movie, onClose }) {
                 </div>
               )}
 
-              {activeVideo && (
-                <a href={`https://www.youtube.com/watch?v=${activeVideo.id}`} target="_blank" rel="noreferrer"
-                  style={{position:"absolute",bottom:"60px",left:"50%",transform:"translateX(-50%)",zIndex:25,background:"#ff0000",color:"white",padding:"10px 20px",borderRadius:"10px",fontWeight:"700",fontSize:"13px",textDecoration:"none",display:"flex",alignItems:"center",gap:"8px",opacity:0.9}}>
-                  ▶ Watch on YouTube
-                </a>
-              )}
               {showResumePrompt && (
                 <div style={{position:"absolute",inset:0,background:"rgba(0,0,0,0.85)",display:"flex",flexDirection:"column",alignItems:"center",justifyContent:"center",gap:"16px",zIndex:20,padding:"20px"}}>
                   <p style={{color:"white",fontWeight:"700",fontSize:"18px",marginBottom:"4px",textAlign:"center"}}>Continue Watching?</p>
