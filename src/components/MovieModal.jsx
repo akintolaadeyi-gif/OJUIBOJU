@@ -1,4 +1,3 @@
-cat > /Users/macair/ojuiboju/src/components/MovieModal.jsx << 'ENDOFFILE'
 import { useState, useEffect, useRef } from "react";
 
 function saveProgress(youtubeId, seconds) {
@@ -164,7 +163,7 @@ export default function MovieModal({ movie, onClose }) {
   const bigBtn = { ...btn,width:"72px",height:"72px",fontSize:"28px",background:"rgba(0,0,0,0.65)",border:"2px solid rgba(255,255,255,0.35)" };
 
   return (
-    <div style={{position:"fixed",inset:0,zIndex:50,background:"rgba(0,0,0,0.95)",display:"flex",flexDirection:"column"}}>
+    <div style={{position:"fixed",inset:0,zIndex:50,background:"rgba(0,0,0,0.95)",display:"flex",flexDirection:"column"}},display:"flex",flexDirection:"column"}}>
 
       {/* STICKY TOP BAR - always visible above everything */}
       <div style={{flexShrink:0,background:"#0a0a0a",borderBottom:"1px solid rgba(255,255,255,0.1)",display:"flex",alignItems:"center",justifyContent:"space-between",padding:"10px 16px",zIndex:9999}}>

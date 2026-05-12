@@ -84,12 +84,12 @@ app.get("/api/youtube-search", async (req, res) => {
     }
     // Filter out videos that block embedding using oembed check
     const embeddableVideos = [];
-    for (const video of filteredVideos.slice(0, 15)) {
+    for (const video of filteredVideos.slice(0, 40)) {
       try {
         const oembedRes = await fetch(`https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v=${video.id}&format=json`);
         if (oembedRes.ok) embeddableVideos.push(video);
       } catch(_) {}
-      if (embeddableVideos.length >= 8) break;
+      if (embeddableVideos.length >= 20) break;
     }
     res.json({ videos: embeddableVideos.length > 0 ? embeddableVideos : filteredVideos });
   } catch (err) {
