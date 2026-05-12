@@ -59,9 +59,9 @@ app.get("/api/youtube-search", async (req, res) => {
     const response = await fetch("https://www.youtube.com/results?search_query=" + encodeURIComponent(searchQ));
     const html = await response.text();
     const matches = [...html.matchAll(/"videoId":"([a-zA-Z0-9_-]{11})"/g)];
-    const ids = [...new Set(matches.map(m => m[1]))].slice(0, 30);
+    const ids = [...new Set(matches.map(m => m[1]))].slice(0, 60);
     const titleMatches = [...html.matchAll(/"title":{"runs":\[{"text":"([^"]+)"/g)];
-    const titles = titleMatches.map(m => m[1]).slice(0, 30);
+    const titles = titleMatches.map(m => m[1]).slice(0, 60);
     const videos = ids.map((id, i) => {
       const title = titles[i] || q;
       const yearInTitle = title.match(/\b(19[89]\d|20[012]\d)\b/);

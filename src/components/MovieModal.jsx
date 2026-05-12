@@ -165,8 +165,8 @@ export default function MovieModal({ movie, onClose }) {
 
   return (
     <div style={{position:"fixed",inset:0,zIndex:50,background:"rgba(0,0,0,0.95)",display:"flex",alignItems:"flex-start",justifyContent:"center",overflowY:"auto",WebkitOverflowScrolling:"touch"}} onClick={onClose}>
+      <button onClick={onClose} style={{position:"fixed",top:"16px",right:"16px",background:"rgba(0,0,0,0.9)",color:"white",border:"2px solid rgba(255,255,255,0.4)",borderRadius:"50%",width:"48px",height:"48px",fontSize:"22px",cursor:"pointer",display:"flex",alignItems:"center",justifyContent:"center",zIndex:9999,backdropFilter:"blur(8px)"}}>✕</button>
       <div style={{background:"#0a0a0a",width:"100%",maxWidth:"760px",margin:"0 auto",position:"relative"}} className="modal-container" onClick={e => e.stopPropagation()}>
-        <button onClick={onClose} style={{position:"absolute",top:"12px",right:"12px",background:"rgba(0,0,0,0.85)",color:"white",border:"1px solid rgba(255,255,255,0.25)",borderRadius:"50%",width:"44px",height:"44px",fontSize:"20px",cursor:"pointer",display:"flex",alignItems:"center",justifyContent:"center",zIndex:200,backdropFilter:"blur(8px)"}}>✕</button>
 
         <div style={{position:"relative",width:"100%",paddingTop:"56.25%",background:"black"}} onClick={handlePlayerTap => showControlsTemporarily()}>
           {loading ? (
