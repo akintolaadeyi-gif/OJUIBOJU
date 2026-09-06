@@ -1,16 +1,44 @@
-# React + Vite
+# OJUIBOJU
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A movie discovery and streaming companion app built with React and Vite — browse movies, filter by genre, search, view details, and keep a personal watchlist.
 
-Currently, two official plugins are available:
+**Live demo:** [ojuiboju.vercel.app](https://ojuiboju.vercel.app)
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Features
 
-## React Compiler
+- Browse and search movies
+- Filter by genre
+- View movie details in a modal
+- Maintain a personal watchlist
+- AI-powered creation page (AICreator)
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Tech Stack
 
-## Expanding the ESLint configuration
+- Framework: React
+- Build Tool: Vite
+- Linting: ESLint
+- Server: Custom Node server (server.js)
+- Deployment: Vercel
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## Getting Started
+
+1. Clone the repo: git clone https://github.com/akintolaadeyi-gif/OJUIBOJU.git then cd OJUIBOJU
+2. Install dependencies: npm install
+3. Run the dev server: npm run dev
+4. Open the local URL shown in your terminal in your browser.
+
+## Project Structure
+
+src/components/ - GenreFilter, MovieCard, MovieModal, Navbar, SearchBar
+src/pages/ - Home, Watchlist, AICreator
+src/data/ - Static or fetched data
+src/assets/ - Images and static assets
+server.js - Custom server setup
+
+## Deployment
+
+Deployed on Vercel.
+
+## License
+
+MIT
